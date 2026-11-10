@@ -726,8 +726,8 @@ impl Explorer {
             }
         }
 
-        while let Some(c) = self.list.first_child() {
-            self.list.remove(&c);
+        while let Some(row) = self.list.row_at_index(0) {
+            self.list.remove(&row);
         }
         for e in &visible {
             self.list.append(&make_row(e));
@@ -944,9 +944,12 @@ impl Explorer {
 
     fn context_menu(self: &Rc<Self>, list: &gtk::ListBox, x: f64, y: f64) {
         let pop = gtk::Popover::new();
-        pop.set_parent(list);
+        pop.set_parent(&self.win);
         pop.set_has_arrow(false);
-        pop.set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+        let (px, py) = list
+            .translate_coordinates(&self.win, x, y)
+            .unwrap_or((x, y));
+        pop.set_pointing_to(Some(&gtk::gdk::Rectangle::new(px as i32, py as i32, 1, 1)));
         let menu = gtk::Box::new(gtk::Orientation::Vertical, 0);
         let have_sel = !self.selected().is_empty();
         type Action = Box<dyn Fn(&Rc<Explorer>)>;

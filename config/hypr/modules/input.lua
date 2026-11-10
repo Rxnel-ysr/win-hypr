@@ -13,7 +13,7 @@ hl.config({
       natural_scroll = false,
       tap_to_click = true,
       clickfinger_behavior = true,
-      disable_while_typing = true,
+      disable_while_typing = false,
     },
   },
 })

@@ -6,7 +6,7 @@ use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-pub const TASKBAR_HEIGHT: i32 = 48;
+pub const TASKBAR_HEIGHT: i32 = 40;
 /// Gap between the taskbar and a flyout.
 pub const FLYOUT_GAP: i32 = 12;
 const SIGUSR1: i32 = 10; // Linux
